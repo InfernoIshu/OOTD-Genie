@@ -1,0 +1,13 @@
+@echo off
+echo Starting OOTD Genie Services...
+
+echo Starting AI Service...
+start "AI Service" cmd /k "cd ai-service && python main.py"
+
+echo Starting Backend...
+start "Backend" cmd /k "cd backend && npm run dev"
+
+echo Starting Frontend...
+start "Frontend" cmd /k "cd frontend && npm run dev"
+
+echo Services are launching in separate windows! You can close this window.

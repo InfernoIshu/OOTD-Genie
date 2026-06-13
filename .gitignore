@@ -1,0 +1,39 @@
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+
+# Environment Variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+frontend/.env.local
+backend/.env
+ai-service/.env
+
+# Node.js (Frontend & Backend)
+node_modules/
+frontend/node_modules/
+backend/node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Next.js (Frontend)
+frontend/.next/
+frontend/out/
+
+# Python (AI Service)
+__pycache__/
+*.py[cod]
+*$py.class
+ai-service/venv/
+ai-service/env/
+ai-service/.pytest_cache/

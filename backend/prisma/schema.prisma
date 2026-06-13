@@ -1,0 +1,106 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id            String          @id @default(uuid())
+  clerkId       String          @unique
+  email         String          @unique
+  firstName     String?
+  lastName      String?
+  avatarUrl     String?
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+
+  clothes       ClothingItem[]
+  outfits       Outfit[]
+  history       OutfitHistory[]
+  preference    UserPreference?
+}
+
+model ClothingItem {
+  id              String         @id @default(uuid())
+  userId          String
+  user            User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  imageUrl        String
+  thumbnailUrl    String?
+  category        String         // e.g., T-Shirt, Jeans, Jacket
+  subCategory     String?
+  color           String[]       // e.g., ["Black", "White"]
+  pattern         String?        // e.g., Solid, Striped, Floral
+  style           String?        // e.g., Casual, Formal, Smart Casual
+  season          String[]       // e.g., Summer, Winter, All Season
+  occasion        String[]       // e.g., College, Office, Party
+  formalityScore  Int            @default(0)  // 0-100
+  brand           String?
+  fabric          String?
+  price           Float?         // for cost-per-wear tracking
+  wearCount       Int            @default(0)
+  lastWornAt      DateTime?
+  notes           String?
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  outfitItems     OutfitItem[]
+}
+
+model Outfit {
+  id              String         @id @default(uuid())
+  userId          String
+  user            User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name            String?
+  occasion        String?
+  season          String?
+  fashionScore    Int?
+  colorHarmony    Int?
+  isFavorite      Boolean        @default(false)
+  notes           String?
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  outfitItems     OutfitItem[]
+  history         OutfitHistory[]
+}
+
+model OutfitItem {
+  id              String         @id @default(uuid())
+  outfitId        String
+  outfit          Outfit         @relation(fields: [outfitId], references: [id], onDelete: Cascade)
+  clothingItemId  String
+  clothingItem    ClothingItem   @relation(fields: [clothingItemId], references: [id], onDelete: Cascade)
+
+  @@unique([outfitId, clothingItemId])
+}
+
+model OutfitHistory {
+  id              String         @id @default(uuid())
+  userId          String
+  user            User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  outfitId        String
+  outfit          Outfit         @relation(fields: [outfitId], references: [id], onDelete: Cascade)
+  wornAt          DateTime       @default(now())
+  occasion        String?
+  rating          Int?           // 1-5 stars
+  weatherContext  Json?          // { temperature, humidity, condition }
+  notes           String?
+}
+
+model UserPreference {
+  id              String         @id @default(uuid())
+  userId          String         @unique
+  user            User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  gender          String?
+  age             Int?
+  height          Float?         // in cm
+  weight          Float?         // in kg
+  bodyShape       String?        // Pear, Apple, Hourglass, Rectangle, etc.
+  location        String?        // for weather API
+  favoriteColors  String[]
+  favoriteStyles  String[]       // Casual, Formal, Streetwear, etc.
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+}
